@@ -17,7 +17,8 @@
   <nav class="tabs" aria-label="Secciones">
     <a href="#presentacion" data-tab="presentacion">Presentación</a>
     <span class="sep" aria-hidden="true"></span>
-    <span class="grupo-t" aria-hidden="true">Estilos</span>
+    <span class="grupo-t" aria-hidden="true">Modelos</span>
+    <a href="#obra-blanca" data-tab="obra">Obra blanca</a>
     <a href="#esencial" data-tab="esencial">Esencial</a>
     <a href="#duna" data-tab="dunaplus">Duna</a>
     <a href="#contemporaneo" data-tab="pasillo">Contemporáneo</a>
@@ -2462,7 +2463,7 @@
     btnPlano: document.querySelector('.vistas [data-v="instalaciones"]')
   };
   STYLES.obra = { eyebrow: "Modelo 3D · base", title: "Obra blanca", sub: "La sala como está hoy, con las dos camillas. Base para todos los estilos." };
-  const MODEL_TABS = { esencial: "esencial", dunaplus: "duna", pasillo: "contemporaneo" };
+  const MODEL_TABS = { obra: "obra-blanca", esencial: "esencial", dunaplus: "duna", pasillo: "contemporaneo" };
   const state = { tab: "presentacion", style: "esencial", view: "maqueta", ceiling: false, labels: true, tables: true, cut: true, scene: "bienvenida", is3d: false };
   function ensureStyle(id) {
     const S = STYLES[id];
