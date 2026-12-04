@@ -3,6 +3,7 @@
 Sitio de Madera Viva (maderavivagt.com). HTML, CSS y JavaScript sin paso de compilación: GitHub Pages publica la carpeta tal cual.
 
 - `index.html` — contenido de la página. El formulario usa Web3Forms; la llave se inyecta en el deploy (`__WEB3FORMS_ACCESS_KEY__`), por eso el formulario solo envía en el sitio publicado desde `main`.
+- `planificador/index.html` — página del planificador por presupuesto (Stackline), con la misma barra y pie del inicio; se llega desde «Planificador» en el menú. Su llave pública (`__STACKLINE_PLANNER_KEY__`) se inyecta en el deploy desde la variable `STACKLINE_PLANNER_KEY`.
 - `css/site.css` — estilos. Tiene dos modos: base (todo visible, sin animación) y `html.motion` (escenas guiadas por el scroll).
 - `js/site.js` — animaciones: el video de fondo del inicio que se funde en blanco al bajar, el carrusel del recorrido (cambia cada 15 s; clic o deslizar avanza), etc.
 - `js/vendor/` — GSAP 3.15 (ScrollTrigger, SplitText) y Lenis 1.3, copiados aquí para no depender de un CDN.

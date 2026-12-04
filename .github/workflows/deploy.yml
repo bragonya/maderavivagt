@@ -38,7 +38,7 @@ jobs:
           if [ -z "$STACKLINE_PLANNER_KEY" ]; then
             echo "::warning::Falta la variable STACKLINE_PLANNER_KEY: el planificador no se mostrará."
           fi
-          sed -i "s/__STACKLINE_PLANNER_KEY__/${STACKLINE_PLANNER_KEY}/g" index.html
+          sed -i "s/__STACKLINE_PLANNER_KEY__/${STACKLINE_PLANNER_KEY}/g" planificador/index.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
