@@ -517,13 +517,25 @@ html.motion .paso:not(.on) h3, html.motion .paso:not(.on) p { opacity: .32; }
   .galeria figcaption { opacity: 1; transform: none; font-size: 16px; padding: 30px 12px 10px; }
 }
 
-/* ---------- Planificador por presupuesto (Stackline) ---------- */
+/* ---------- Planificador por presupuesto (Stackline), página /planificador/ ---------- */
+/* Encabezado corto: la página es del planificador, que ya explica cómo empezar. */
+.planificador-pag { color: var(--marfil); padding-top: calc(76px + clamp(16px, 4vh, 44px)); }
+.planificador-pag .sec-head { gap: 10px; max-width: none; }
+.planificador-pag .eyebrow, .planificador-pag .display em { color: var(--arena); }
+.planificador-pag .display { font-size: clamp(30px, 3.4vw, 50px); }
 /* Más ancho que las demás secciones (.wrap llega a 1360 px): el planificador tiene
    tres columnas y aprovecha la pantalla, con un margen lateral más chico. */
 .planificador-wrap { width: 100%; max-width: 1920px; margin: 0 auto; padding: 0 clamp(12px, 2vw, 32px); }
 /* embed.js pone el bloque dentro; si no carga, el div queda vacío y no ocupa espacio. */
-#planificador { padding: clamp(64px, 10vh, 120px) 0; }
+#planificador { padding: clamp(20px, 3vh, 36px) 0 clamp(64px, 10vh, 120px); }
 #planificador:empty { display: none; }
+/* Si a los pocos segundos el planificador no cargó, se ofrece WhatsApp. */
+.planificador-respaldo { text-align: center; color: rgba(240, 234, 224, .72); padding: clamp(40px, 8vh, 90px) 0 clamp(64px, 10vh, 120px); opacity: 0; animation: respaldo .6s ease 4s forwards; }
+.planificador-respaldo a { color: var(--arena); text-underline-offset: 3px; }
+#planificador:not(:empty) ~ .planificador-respaldo { display: none; }
+@keyframes respaldo { to { opacity: 1; } }
+/* La opción del menú de la página en la que estás queda subrayada. */
+.nav-links a[aria-current="page"]:not(.nav-cta)::after { transform: scaleX(1); }
 
 /* ==========================================================================
    AGENDA TU VISITA
