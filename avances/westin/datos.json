@@ -1,0 +1,175 @@
+{
+ "actualizado": "2026-12-27",
+ "avance": 0.2833,
+ "instalados": 0,
+ "estados": [
+  {
+   "nombre": "Sin iniciar",
+   "avance": 0.0
+  },
+  {
+   "nombre": "En fabricación",
+   "avance": 0.4
+  },
+  {
+   "nombre": "Acabados",
+   "avance": 0.7
+  },
+  {
+   "nombre": "Listo para instalar",
+   "avance": 0.9
+  },
+  {
+   "nombre": "Instalado",
+   "avance": 1.0
+  },
+  {
+   "nombre": "Detenido",
+   "avance": 0.0
+  }
+ ],
+ "columnas": {
+  "A": "n",
+  "B": "nombre",
+  "C": "estado",
+  "D": "avance",
+  "E": "hecho",
+  "F": "falta",
+  "G": "pendientes"
+ },
+ "elementos": [
+  {
+   "id": "revestimiento-curvo-de-columna",
+   "n": 1,
+   "fila": 7,
+   "nombre": "Revestimiento curvo de columna",
+   "estado": "En fabricación",
+   "avance": 0.4,
+   "hecho": "",
+   "falta": "",
+   "pendientes": 0
+  },
+  {
+   "id": "nicho-de-entrada",
+   "n": 2,
+   "fila": 8,
+   "nombre": "Nicho de entrada",
+   "estado": "En fabricación",
+   "avance": 0.4,
+   "hecho": "",
+   "falta": "",
+   "pendientes": 0
+  },
+  {
+   "id": "nicho-de-fondo",
+   "n": 3,
+   "fila": 9,
+   "nombre": "Nicho de fondo",
+   "estado": "En fabricación",
+   "avance": 0.4,
+   "hecho": "",
+   "falta": "",
+   "pendientes": 0
+  },
+  {
+   "id": "audio",
+   "n": 4,
+   "fila": 10,
+   "nombre": "Audio",
+   "estado": "Sin iniciar",
+   "avance": 0.0,
+   "hecho": "",
+   "falta": "",
+   "pendientes": 0
+  },
+  {
+   "id": "zocalos-de-sala",
+   "n": 5,
+   "fila": 11,
+   "nombre": "Zócalos de sala",
+   "estado": "En fabricación",
+   "avance": 0.4,
+   "hecho": "",
+   "falta": "",
+   "pendientes": 0
+  },
+  {
+   "id": "recubrimientos-de-a-c",
+   "n": 6,
+   "fila": 12,
+   "nombre": "Recubrimientos de A/C",
+   "estado": "Sin iniciar",
+   "avance": 0.0,
+   "hecho": "",
+   "falta": "",
+   "pendientes": 0
+  },
+  {
+   "id": "dunas-izquierdas",
+   "n": 7,
+   "fila": 13,
+   "nombre": "Dunas izquierdas",
+   "estado": "Acabados",
+   "avance": 0.7,
+   "hecho": "",
+   "falta": "",
+   "pendientes": 0
+  },
+  {
+   "id": "dunas-derechas",
+   "n": 8,
+   "fila": 14,
+   "nombre": "Dunas derechas",
+   "estado": "Acabados",
+   "avance": 0.7,
+   "hecho": "",
+   "falta": "",
+   "pendientes": 0
+  },
+  {
+   "id": "puerta-acustica",
+   "n": 9,
+   "fila": 15,
+   "nombre": "Puerta acústica",
+   "estado": "Sin iniciar",
+   "avance": 0.0,
+   "hecho": "",
+   "falta": "",
+   "pendientes": 0
+  },
+  {
+   "id": "portal-de-entrada",
+   "n": 10,
+   "fila": 16,
+   "nombre": "Portal de entrada",
+   "estado": "Sin iniciar",
+   "avance": 0.0,
+   "hecho": "",
+   "falta": "",
+   "pendientes": 0
+  },
+  {
+   "id": "zocalo-de-fachada",
+   "n": 11,
+   "fila": 17,
+   "nombre": "Zócalo de fachada",
+   "estado": "En fabricación",
+   "avance": 0.4,
+   "hecho": "",
+   "falta": "",
+   "pendientes": 0
+  },
+  {
+   "id": "rotulo-de-bienvenida",
+   "n": 12,
+   "fila": 18,
+   "nombre": "Rótulo de bienvenida",
+   "estado": "Sin iniciar",
+   "avance": 0.0,
+   "hecho": "",
+   "falta": "",
+   "pendientes": 0
+  }
+ ],
+ "materiales": []
+}

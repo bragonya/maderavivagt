@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1c1a18">
+<title>Control de avances, Hotel Westin Camino Real | Madera Viva</title>
+<link rel="icon" type="image/png" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+:root{
+  --noche:#1c1a18; --tabla:#4b3c30; --linea-noche:rgba(213,193,164,.2);
+  --marfil:#f0eae0; --arena:#d5c1a4; --luz:#ffd9a0; --luz-clara:#fff1da;
+  --papel:#f5f0e6; --tinta:#2a2521; --tinta-2:#5e544a; --linea:rgba(42,37,33,.15);
+  --nogal:#8b6549; --salvia:#5f6e48; --alerta:#a4482f;
+  --serif:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --sans:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --lado:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--nogal);outline-offset:3px}
+.caja{max-width:1080px;margin:0 auto;padding-inline:var(--lado)}
+
+/* Portada: las tablas de la duna se encienden según el avance */
+.portada{background:var(--noche);color:var(--marfil)}
+.portada :focus-visible{outline-color:var(--luz)}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:16px}
+.barra img{display:block;width:74px;height:auto}
+.barra nav{display:flex;gap:4px 22px;flex-wrap:wrap;justify-content:flex-end;font-size:14px;font-weight:500}
+.barra nav a{text-decoration:none;color:var(--arena);padding:10px 0}
+.barra nav a:hover{color:var(--luz-clara)}
+.resumen{display:grid;gap:30px;padding-block:22px 34px}
+h1{font:500 clamp(38px,9.6vw,62px)/1 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.obra{margin-top:10px;color:var(--arena)}
+.general{margin-top:28px;display:flex;align-items:baseline;gap:12px}
+.general b{font:500 clamp(68px,18vw,104px)/.8 var(--serif);font-variant-numeric:lining-nums;color:var(--luz-clara)}
+.conteo{margin-top:20px;max-width:34ch}
+.fecha{margin-top:8px;font-size:14px;color:var(--arena)}
+.duna{min-width:0}
+.duna svg{display:block;width:100%;height:auto;overflow:visible}
+.duna .nivel{stroke:var(--linea-noche);stroke-width:1}
+.duna text{font:500 11.5px var(--sans);fill:var(--arena)}
+.duna .num{text-anchor:middle;font-variant-numeric:tabular-nums}
+.duna .tabla,.duna .luz,.duna .halo{fill:none}
+.duna .tabla{stroke:var(--tabla)}
+.duna .luz{stroke:var(--luz)}
+.duna .halo{stroke:#ffb85e;opacity:.42}
+.duna .luz,.duna .halo{stroke-dasharray:var(--p) 2;transition:stroke-dasharray 1.4s cubic-bezier(.2,.7,.2,1)}
+.duna.apagada .luz,.duna.apagada .halo{stroke-dasharray:0 2}
+.duna .detenido .luz{stroke:#e58b70}
+.duna .detenido .halo{stroke:#a4482f}
+.duna a:hover .tabla,.duna a:focus-visible .tabla{stroke:#75604e}
+.duna a:hover .num,.duna a:focus-visible .num{fill:var(--luz-clara)}
+.duna a:focus-visible{outline:none}
+.pie-duna{min-height:3.1em;margin-top:12px;font-size:14px;color:var(--arena)}
+
+/* Elementos */
+main section{padding-block:52px 8px}
+main section:last-child{padding-bottom:80px}
+h2{font:600 clamp(30px,6vw,40px)/1.05 var(--serif)}
+.lista{margin-top:20px;border-top:1px solid var(--linea)}
+.el{display:grid;grid-template-columns:30px minmax(0,1fr) auto;column-gap:8px;padding:18px 0 20px;border-bottom:1px solid var(--linea);scroll-margin-top:12px}
+.el:target{box-shadow:-10px 0 0 var(--papel),-13px 0 0 var(--nogal)}
+.el .n{font-size:14px;line-height:1.75;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.el h3{font-size:16.5px;font-weight:600;line-height:1.4}
+.el .pct{font-weight:600;font-variant-numeric:tabular-nums}
+.el .estado{grid-column:2/-1;font-size:14.5px;color:var(--tinta-2)}
+.el .via{grid-column:2/-1;height:6px;margin-top:10px;border-radius:3px;background:rgba(139,101,73,.18)}
+.el .via i{display:block;height:100%;border-radius:3px;background:var(--nogal);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.el.instalado .via i{background:var(--salvia)}
+.el.instalado .estado{color:var(--salvia);font-weight:600}
+.el.detenido .via{background:rgba(164,72,47,.22)}
+.el.detenido .via i{background:var(--alerta)}
+.el.detenido .estado{color:var(--alerta);font-weight:600}
+.notas{grid-column:2/-1;display:grid;gap:16px 36px;margin-top:16px}
+.notas h4{margin:0 0 2px;font-size:14px;font-weight:600}
+.notas p{font-size:15px;white-space:pre-line;max-width:62ch}
+.tira{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:6px -4px 0;scrollbar-width:thin}
+.tira button{flex:none;width:92px;height:92px}
+.el>.tira{grid-column:2/-1;margin-top:12px}
+.foto{display:block;overflow:hidden;border-radius:4px;background:#ddd2c0}
+.foto img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Materiales */
+.mats{margin-top:20px;border-top:1px solid var(--linea)}
+.mats li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--linea)}
+.mats b{font-weight:600}
+.mats span{font-size:14.5px;color:var(--tinta-2)}
+.mats .der{text-align:right}
+.mats .tira{grid-column:1/-1}
+
+/* Galería */
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:16px -4px 0;scrollbar-width:none}
+.filtros button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--linea);border-radius:22px;font-size:14px;font-weight:500}
+.filtros button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:var(--papel)}
+.grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 12px;margin-top:20px}
+.grid button{display:block;width:100%;text-align:left}
+.grid .foto{aspect-ratio:4/5}
+.grid b,.grid span{display:block;font-size:14px;line-height:1.4}
+.grid b{margin-top:8px;font-weight:600}
+.grid span{color:var(--tinta-2)}
+.vacio{margin-top:14px;max-width:46ch;color:var(--tinta-2)}
+
+/* Foto ampliada */
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#141210;color:var(--marfil)}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img{width:100%;height:100%;object-fit:contain}
+dialog :focus-visible{outline-color:var(--luz);outline-offset:-3px}
+.lb-pie{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font-size:14.5px}
+.lb-pie button,.lb-x{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+.lb-pie button:hover,.lb-x:hover{background:rgba(240,234,224,.12)}
+.lb-pie button[disabled]{visibility:hidden}
+.lb-x{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;background:rgba(20,18,16,.6)}
+.lb-pie svg,.lb-x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lb-pie span{display:block;color:var(--arena);font-size:14px}
+
+.falla{padding:40px 0;max-width:46ch}
+.falla button{margin-top:14px;min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:22px;font-weight:500}
+
+@media (min-width:760px){
+  .resumen{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:end;padding-block:36px 48px}
+  .notas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .el{grid-template-columns:44px minmax(0,1fr) auto}
+  .tira button{width:112px;height:112px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .duna .luz,.duna .halo,.el .via i{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="portada">
+  <div class="caja barra">
+    <img src="/img/logo-marfil.png" alt="Madera Viva" width="320" height="182">
+    <nav aria-label="Secciones">
+      <a href="#elementos">Elementos</a>
+      <a href="#materiales" id="nav-mat" hidden>Materiales</a>
+      <a href="#galeria">Galería</a>
+    </nav>
+  </div>
+  <div class="caja resumen">
+    <div>
+      <h1>Hotel Westin Camino Real</h1>
+      <p class="obra">Control de avances de la sala de parejas</p>
+      <div id="cifras" hidden>
+        <p class="general"><b id="pct"></b> de avance general</p>
+        <p class="conteo" id="conteo"></p>
+        <p class="fecha" id="fecha"></p>
+      </div>
+    </div>
+    <div class="duna apagada" id="duna"></div>
+  </div>
+</header>
+
+<main class="caja" id="main">
+  <noscript><p class="falla">Active JavaScript en su navegador para ver el avance.</p></noscript>
+  <div class="falla" id="falla" hidden>
+    <p>No se pudo cargar el avance. Revise su conexión e intente de nuevo.</p>
+    <button type="button" id="reintentar">Intentar de nuevo</button>
+  </div>
+  <section id="elementos" hidden>
+    <h2>Avance por elemento</h2>
+    <ol class="lista" id="lista"></ol>
+  </section>
+  <section id="materiales" hidden>
+    <h2>Materiales</h2>
+    <ul class="mats" id="mats"></ul>
+  </section>
+  <section id="galeria" hidden>
+    <h2>Galería</h2>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar fotos por elemento" hidden></div>
+    <div class="grid" id="grid"></div>
+    <p class="vacio" id="vacio" hidden>Aquí aparecerán las fotos del taller y de la instalación.</p>
+  </section>
+</main>
+
+<dialog id="lb" aria-label="Foto ampliada">
+  <img id="lb-img" alt="">
+  <div class="lb-pie">
+    <button type="button" id="lb-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p id="lb-txt" aria-live="polite"></p>
+    <button type="button" id="lb-sig" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <button type="button" class="lb-x" id="lb-x" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+  const CADA = 60000; // cada cuánto se buscan cambios con la página abierta
+  const $ = (id) => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+  let datos = null, fotos = [], huella = "", filtro = "", caption = "";
+
+  // Todo el texto del Excel entra como texto, nunca como HTML.
+  function h(tag, props, ...hijos) {
+    const n = document.createElement(tag);
+    for (const k in props || {}) k in n ? (n[k] = props[k]) : n.setAttribute(k, props[k]);
+    n.append(...hijos.filter((x) => x !== null && x !== undefined && x !== false));
+    return n;
+  }
+  function s(tag, attrs, ...hijos) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs || {}) n.setAttribute(k, attrs[k]);
+    n.append(...hijos);
+    return n;
+  }
+  const pct = (x) => Math.round(x * 100) + "%";
+  const dia = (iso, anio) => new Date(iso + "T12:00:00").toLocaleDateString("es-GT",
+    Object.assign({ day: "numeric", month: "long" }, anio ? { year: "numeric" } : {}));
+  const clase = (e) => ({ "Instalado": "instalado", "Detenido": "detenido" })[e.estado] || "";
+  const elemento = (id) => datos.elementos.find((e) => e.id === id);
+  const titulo = (f) => f.material || (elemento(f.elemento) || {}).nombre || "Vista general";
+  const alt = (f) => f.nota || "Foto de " + titulo(f).toLowerCase();
+
+  /* ---------- Portada ---------- */
+  function pintarResumen() {
+    $("pct").textContent = pct(datos.avance);
+    const orden = datos.estados.slice().sort((a, b) => b.avance - a.avance);
+    const partes = orden.map((e) => [datos.elementos.filter((x) => x.estado === e.nombre).length, e.nombre])
+      .filter(([n, nombre]) => n && nombre !== "Instalado")
+      .map(([n, nombre]) => {
+        const t = nombre.charAt(0).toLowerCase() + nombre.slice(1);
+        if (t === "acabados") return n + " en acabados";
+        if (n > 1) return n + " " + t.replace(/^listo/, "listos").replace(/^detenido/, "detenidos");
+        return n + " " + t;
+      });
+    $("conteo").textContent = datos.instalados + " de " + datos.elementos.length + " elementos instalados" +
+      (partes.length ? "; " + new Intl.ListFormat("es", { type: "conjunction" }).format(partes) : "") + ".";
+    $("fecha").textContent = "Actualizado el " + dia(datos.actualizado, true);
+    $("cifras").hidden = false;
+  }
+
+  function pintarDuna() {
+    const caja = $("duna"), W = Math.round(caja.clientWidth);
+    if (!W) return;
+    const el = datos.elementos, H = W > 520 ? 340 : 270, arr = 10, aba = 26, der = 92;
+    const alto = H - arr - aba, y = (p) => arr + alto * (1 - p), paso = (W - der) / el.length;
+    const grosor = Math.min(18, paso * .46), amp = Math.min(9, paso * .2);
+    const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": "Avance de cada elemento" });
+    svg.append(s("defs", {}, s("filter", { id: "halo", x: "-300%", width: "700%", y: "-10%", height: "120%" },
+      s("feGaussianBlur", { stdDeviation: grosor * .55 }))));
+
+    for (const e of datos.estados) {
+      if (e.nombre === "Detenido") continue;
+      const yy = y(e.avance);
+      svg.append(s("line", { class: "nivel", x1: 0, x2: W - der + 2, y1: yy, y2: yy }));
+      const lineas = e.nombre.length > 15 ? e.nombre.split(/ (?=\S+$)/) : [e.nombre];
+      const t = s("text", { x: W - der + 10, y: yy + 4 - (lineas.length - 1) * 5 });
+      lineas.forEach((l, i) => { const ts = s("tspan", { x: W - der + 10, dy: i ? 12 : 0 }); ts.textContent = l; t.append(ts); });
+      svg.append(t);
+    }
+    el.forEach((e, i) => {
+      const cx = paso * (i + .5), pts = [];
+      for (let k = 0; k <= 40; k++) {
+        const p = k / 40;
+        pts.push((cx + amp * Math.sin(p * 6.6 + i * .5)).toFixed(1) + "," + y(p).toFixed(1));
+      }
+      const d = "M" + pts.join("L"), linea = (c, w, x) => s("path", Object.assign({ class: c, d, "stroke-width": w, pathLength: 1 }, x));
+      const a = s("a", { href: "#" + e.id, class: clase(e), "aria-label": `${e.nombre}: ${e.estado}, ${pct(e.avance)}` },
+        s("rect", { x: paso * i, y: 0, width: paso, height: H, fill: "transparent" }),
+        linea("tabla", grosor));
+      if (e.avance > 0) a.append(linea("halo", grosor * 1.25, { filter: "url(#halo)" }), linea("luz", grosor));
+      a.style.setProperty("--p", e.avance);
+      const n = s("text", { class: "num", x: cx, y: H - 4 });
+      n.textContent = e.n;
+      a.append(n);
+      const ver = () => { $("pie-duna").textContent = `${e.n}. ${e.nombre}: ${e.estado.toLowerCase()}, ${pct(e.avance)}`; };
+      const quitar = () => { $("pie-duna").textContent = caption; };
+      a.addEventListener("pointerenter", ver); a.addEventListener("focus", ver);
+      a.addEventListener("pointerleave", quitar); a.addEventListener("blur", quitar);
+      svg.append(a);
+    });
+    caption = "Cada tabla es un elemento y se enciende conforme avanza. Toque una para ir a su detalle.";
+    caja.replaceChildren(svg, h("p", { className: "pie-duna", id: "pie-duna" }, caption));
+  }
+
+  /* ---------- Elementos y materiales ---------- */
+  function tira(lista) {
+    if (!lista.length) return null;
+    return h("div", { className: "tira" }, ...lista.map((f, i) =>
+      h("button", { type: "button", className: "foto", "aria-label": "Ampliar: " + alt(f), onclick: () => abrir(lista, i) },
+        h("img", { src: `fotos/${f.id}-mini.jpg`, alt: "", loading: "lazy" }))));
+  }
+  function nota(t, texto, lista) {
+    if (!texto && !lista.length) return null;
+    return h("div", {}, h("h4", {}, t), texto ? h("p", {}, texto) : null, tira(lista));
+  }
+  function pintarElementos() {
+    $("lista").replaceChildren(...datos.elementos.map((e) => {
+      const suyas = fotos.filter((f) => f.elemento === e.id && !f.material);
+      const notas = [
+        nota("Lo que llevamos avanzado", e.hecho, suyas.filter((f) => f.campo === "hecho")),
+        nota("Lo que falta", e.falta, suyas.filter((f) => f.campo === "falta")),
+      ].filter(Boolean);
+      const barra = h("i");
+      barra.style.width = pct(e.avance);
+      return h("li", { className: "el " + clase(e), id: e.id },
+        h("span", { className: "n" }, String(e.n)),
+        h("h3", {}, e.nombre),
+        h("span", { className: "pct" }, pct(e.avance)),
+        h("p", { className: "estado" }, e.estado, e.pendientes ? `. Materiales pendientes: ${e.pendientes}` : ""),
+        h("div", { className: "via", "aria-hidden": "true" }, barra),
+        notas.length ? h("div", { className: "notas" }, ...notas) : null,
+        tira(suyas.filter((f) => !f.campo)));
+    }));
+    const mats = datos.materiales;
+    $("materiales").hidden = $("nav-mat").hidden = !mats.length;
+    $("mats").replaceChildren(...mats.map((m) => h("li", {},
+      h("b", {}, m.material || m.categoria), h("b", { className: "der" }, m.estado),
+      h("span", {}, [m.elemento, m.categoria].filter(Boolean).join(", ")),
+      h("span", { className: "der" }, [m.cantidad, m.unidad].filter(Boolean).join(" ")),
+      tira(fotos.filter((f) => f.material && f.material === m.material)))));
+  }
+
+  /* ---------- Galería ---------- */
+  function pintarGaleria() {
+    const con = datos.elementos.filter((e) => fotos.some((f) => f.elemento === e.id));
+    if (filtro && !con.some((e) => e.id === filtro)) filtro = "";
+    const chip = (id, t) => h("button", { type: "button", "aria-pressed": String(filtro === id),
+      onclick: () => { filtro = id; pintarGaleria(); } }, t);
+    $("filtros").hidden = con.length < 2;
+    $("filtros").replaceChildren(chip("", "Todas"), ...con.map((e) => chip(e.id, e.nombre)));
+    const lista = filtro ? fotos.filter((f) => f.elemento === filtro) : fotos;
+    $("grid").replaceChildren(...lista.map((f, i) =>
+      h("button", { type: "button", "aria-label": "Ampliar: " + alt(f) + ", " + dia(f.fecha), onclick: () => abrir(lista, i) },
+        h("div", { className: "foto" }, h("img", { src: `fotos/${f.id}-mini.jpg`, alt: "", loading: "lazy" })),
+        h("b", {}, titulo(f)), h("span", {}, dia(f.fecha)))));
+    $("vacio").hidden = fotos.length > 0;
+  }
+
+  /* ---------- Foto ampliada ---------- */
+  const lb = $("lb");
+  let ver = [], pos = 0;
+  function mostrar(i) {
+    pos = Math.max(0, Math.min(ver.length - 1, i));
+    const f = ver[pos];
+    $("lb-img").src = `fotos/${f.id}.jpg`;
+    $("lb-img").alt = alt(f);
+    $("lb-txt").replaceChildren(f.nota || titulo(f), h("span", {}, (f.nota ? titulo(f) + ", " : "") + dia(f.fecha)));
+    $("lb-ant").disabled = pos === 0;
+    $("lb-sig").disabled = pos === ver.length - 1;
+  }
+  function abrir(lista, i) { ver = lista; mostrar(i); lb.showModal(); }
+  $("lb-ant").onclick = () => mostrar(pos - 1);
+  $("lb-sig").onclick = () => mostrar(pos + 1);
+  $("lb-x").onclick = () => lb.close();
+  lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+  lb.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") mostrar(pos - 1);
+    if (e.key === "ArrowRight") mostrar(pos + 1);
+  });
+  let x0 = null;
+  $("lb-img").addEventListener("touchstart", (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  $("lb-img").addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 45) mostrar(pos + (dx < 0 ? 1 : -1));
+  });
+
+  /* ---------- Carga y actualización ---------- */
+  async function traer(ruta) {
+    const r = await fetch(ruta, { cache: "no-cache" });
+    if (!r.ok) throw new Error(ruta + " " + r.status);
+    return r.text();
+  }
+  async function cargar() {
+    if (lb.open) return;
+    let d, f;
+    try {
+      [d, f] = await Promise.all([traer("datos.json"), traer("fotos.json")]);
+      if (d + f === huella) return;
+      datos = JSON.parse(d);
+      fotos = JSON.parse(f);
+    } catch (e) {
+      $("falla").hidden = Boolean(huella);
+      return;
+    }
+    const primera = !huella;
+    huella = d + f;
+    $("falla").hidden = true;
+    $("elementos").hidden = $("galeria").hidden = false;
+    pintarResumen(); pintarDuna(); pintarElementos(); pintarGaleria();
+    if (primera) {
+      requestAnimationFrame(() => requestAnimationFrame(() => $("duna").classList.remove("apagada")));
+      if (location.hash) { const o = $(decodeURIComponent(location.hash.slice(1))); if (o) o.scrollIntoView(); }
+    }
+  }
+  $("reintentar").onclick = cargar;
+  let ancho = innerWidth;
+  addEventListener("resize", () => { if (datos && innerWidth !== ancho) { ancho = innerWidth; pintarDuna(); } });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) cargar(); });
+  setInterval(() => { if (!document.hidden) cargar(); }, CADA);
+  cargar();
+})();
+</script>
+</body>
+</html>
